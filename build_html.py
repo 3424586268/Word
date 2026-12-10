@@ -14,7 +14,7 @@ html = html.replace('__WORDS_JSON__', words_json)
 
 # 2) 生成干净的 PWA manifest（含内联 SVG 图标，urlencoded data URI）
 icon_svg = ('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">'
-            '<rect width="100" height="100" rx="22" fill="#2BBFA3"/>'
+            '<rect width="100" height="100" rx="22" fill="#5A9FE8"/>'
             '<text x="50" y="71" font-size="58" text-anchor="middle" fill="#fff" '
             'font-family="sans-serif">词</text></svg>')
 icon_datauri = 'data:image/svg+xml,' + urllib.parse.quote(icon_svg)
@@ -22,8 +22,8 @@ manifest = {
     "name": "专升本背单词",
     "short_name": "背单词",
     "display": "standalone",
-    "background_color": "#F2FBF8",
-    "theme_color": "#2BBFA3",
+    "background_color": "#F5F9FF",
+    "theme_color": "#5A9FE8",
     "icons": [{"src": icon_datauri, "sizes": "100x100", "type": "image/svg+xml"}]
 }
 manifest_uri = 'data:application/manifest+json,' + urllib.parse.quote(json.dumps(manifest, ensure_ascii=False))

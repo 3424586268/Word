@@ -6,17 +6,41 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="背单词">
-<meta name="theme-color" content="#2BBFA3">
+<meta name="theme-color" content="#5A9FE8">
 <link rel="manifest" href="data:application/manifest+json,%7B%22name%22%3A%22专升本背单词%22%2C%22short_name%22%3A%22背单词%22%2C%22display%22%3A%22standalone%22%2C%22background_color%22%3A%22%23F2FBF8%22%2C%22theme_color%22%3A%22%232BBFA3%22%2C%22icons%22%3A%5B%7B%22src%22%3A%22data%3Aimage%2Fsvg%2Bxml%3Bbase64%2CPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAgMTAwIj48cmVjdCB3aWR0aD0iMTAwIiBoZWlnaHQ9IjEwMCIgcng9IjIyIiBmaWxs9IiMyQkJGQTMiLz48dGV4dCB4PSI1MCIgeT0iNjgiIGZvbnQtc2l6ZT0iNTgiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZpbGw9IiNmZmYiIGZvbnQtZmFtaWx5PSJzYW5zLXNlcmlmIj7wn5Cs8J%2BUpjwvdGV4dD48L3N2Zz4%3D%22LCJzaXplcyI6IjEwMHgxMDAiLCJ0eXBlIjoiaW1hZ2Uvc3ZnK3htbCJ9XX0=">
 <title>专升本 · 背单词工作台</title>
 <style>
   :root{
-    --mint:#2BBFA3; --mint-dark:#1FA98E; --mint-soft:#E8F8F3;
-    --bg:#F2FBF8; --card:#FFFFFF; --text:#2B3A36; --muted:#7A8C86;
-    --line:#E2EFEB; --red:#E8604C; --green:#27B27A; --amber:#F2A23C;
-    --shadow:0 6px 22px rgba(43,191,163,.10);
-    --radius:18px;
+    --card:#FFFFFF; --radius:18px;
+    --red:#E8604C; --green:#27B27A; --amber:#F2A23C;
+    --red-soft:#FDECEA; --green-soft:#E9F8F0; --red-line:#FBE0DB;
+    --red-rgb:232,96,76; --ink-rgb:43,58,54;
+    --mint:#5A9FE8; --mint-dark:#3B82CC; --mint-soft:#EAF3FE;
+    --bg:#F5F9FF; --text:#25364B; --muted:#7C90A8; --line:#DCE9F8;
+    --mint-rgb:90,159,232; --bg-rgb:245,249,255;
   }
+  body[data-theme="peach"]{
+    --mint:#F0A259; --mint-dark:#D58236; --mint-soft:#FFF1E2;
+    --bg:#FFFAF3; --text:#4A3826; --muted:#A7947E; --line:#F7E7D4;
+    --mint-rgb:240,162,89; --bg-rgb:255,250,243;
+  }
+  body[data-theme="sakura"]{
+    --mint:#EC8FAC; --mint-dark:#D16A8B; --mint-soft:#FDECF2;
+    --bg:#FFF7FA; --text:#4A303B; --muted:#A98B96; --line:#F7DFE8;
+    --mint-rgb:236,143,172; --bg-rgb:255,247,250;
+  }
+  body[data-theme="lavender"]{
+    --mint:#A78BE8; --mint-dark:#8566CC; --mint-soft:#F2EDFE;
+    --bg:#FAF7FF; --text:#38304E; --muted:#9189A8; --line:#E8E0F8;
+    --mint-rgb:167,139,232; --bg-rgb:250,247,255;
+  }
+  body[data-theme="leaf"]{
+    --mint:#7CC49A; --mint-dark:#57A578; --mint-soft:#ECF8F0;
+    --bg:#F6FDF9; --text:#2C4036; --muted:#84A192; --line:#DCEFE4;
+    --mint-rgb:124,196,154; --bg-rgb:246,253,249;
+  }
+  .theme-dot{width:10px;height:10px;border-radius:50%;display:inline-block;flex:none;}
+  #themePicker .chip{display:inline-flex;align-items:center;gap:6px;}
   *{box-sizing:border-box; -webkit-tap-highlight-color:transparent;}
   html,body{margin:0;padding:0;}
   body{
@@ -27,7 +51,7 @@
   .wrap{max-width:760px; margin:0 auto; padding:0 16px 40px; padding-bottom:calc(40px + env(safe-area-inset-bottom));}
   /* header */
   header{
-    position:sticky; top:0; z-index:50; background:rgba(242,251,248,.86);
+    position:sticky; top:0; z-index:50; background:rgba(var(--bg-rgb),.86);
     backdrop-filter:saturate(180%) blur(12px); -webkit-backdrop-filter:saturate(180%) blur(12px);
     border-bottom:1px solid var(--line);
   }
@@ -41,9 +65,9 @@
   }
   .icon-btn svg{width:21px;height:21px;}
   .icon-btn:active{transform:scale(.94);}
-  .icon-btn.danger{background:#FDECEA;color:var(--red);}
+  .icon-btn.danger{background:var(--red-soft);color:var(--red);}
   /* cards */
-  .card{background:var(--card); border-radius:var(--radius); box-shadow:var(--shadow); padding:20px; margin-top:18px;}
+  .card{background:var(--card); border-radius:var(--radius); box-shadow:0 6px 22px rgba(var(--mint-rgb),.10); padding:20px; margin-top:18px;}
   .card h2{margin:0 0 14px; font-size:16px; color:var(--text); display:flex; align-items:center; gap:8px;}
   .card h2 svg{width:18px;height:18px;color:var(--mint);}
   .muted{color:var(--muted); font-size:13px;}
@@ -67,14 +91,14 @@
   .chip.active{background:var(--mint); border-color:var(--mint); color:#fff; font-weight:600;}
   .seg{display:flex; background:var(--mint-soft); border-radius:12px; padding:4px; gap:4px;}
   .seg button{flex:1; border:none; background:transparent; color:var(--muted); padding:10px; border-radius:9px; font-size:14px; cursor:pointer; font-weight:600;}
-  .seg button.active{background:#fff; color:var(--mint-dark); box-shadow:0 2px 6px rgba(43,191,163,.18);}
+  .seg button.active{background:#fff; color:var(--mint-dark); box-shadow:0 2px 6px rgba(var(--mint-rgb),.18);}
   .checks{display:flex; flex-direction:column; gap:10px;}
   .check{display:flex; align-items:center; gap:11px; padding:12px 14px; border:1px solid var(--line); border-radius:12px; cursor:pointer; font-size:15px;}
   .check input{width:20px;height:20px; accent-color:var(--mint);}
   .check .sub{font-size:12px; color:var(--muted); margin-left:auto;}
   /* buttons */
   .btn{display:block; width:100%; border:none; border-radius:14px; padding:15px; font-size:16px; font-weight:700; cursor:pointer;}
-  .btn-primary{background:var(--mint); color:#fff; box-shadow:0 8px 18px rgba(43,191,163,.32);}
+  .btn-primary{background:var(--mint); color:#fff; box-shadow:0 8px 18px rgba(var(--mint-rgb),.32);}
   .btn-primary:active{transform:translateY(1px);}
   .btn-ghost{background:#fff; color:var(--mint-dark); border:1px solid var(--line); margin-top:10px;}
   .btn:disabled{opacity:.5; cursor:not-allowed;}
@@ -84,14 +108,16 @@
   .wrong-main{flex:1; min-width:0;}
   .wrong-en{font-weight:700; font-size:15px;}
   .wrong-zh{font-size:13px; color:var(--muted); margin-top:2px;}
-  .wrong-tag{font-size:11px; color:var(--red); background:#FDECEA; border-radius:8px; padding:2px 7px; white-space:nowrap;}
+  .wrong-tag{font-size:11px; color:var(--red); background:var(--red-soft); border-radius:8px; padding:2px 7px; white-space:nowrap;}
+  .wrong-tag.streak{color:var(--green); background:var(--green-soft);}
+  .wrong-date{font-size:11px; color:var(--muted); margin-top:3px;}
   .wrong-del{border:none; background:transparent; color:var(--muted); cursor:pointer; padding:4px;}
   .wrong-del svg{width:18px;height:18px;}
   .wrong-chk{width:18px;height:18px;accent-color:var(--mint);flex:none;margin-top:2px;cursor:pointer;}
   .sel-toolbar{display:flex; align-items:center; gap:12px; padding-bottom:12px; margin-bottom:4px; border-bottom:1px solid var(--line);}
   .check-inline{display:flex; align-items:center; gap:7px; font-size:14px; cursor:pointer; white-space:nowrap;}
   .check-inline input{width:18px;height:18px;accent-color:var(--mint);}
-  .btn-del-sel{margin-left:auto; border:1px solid #FBE0DB; color:var(--red); background:#fff; border-radius:10px; padding:8px 14px; font-size:13px; font-weight:600; cursor:pointer; white-space:nowrap;}
+  .btn-del-sel{margin-left:auto; border:1px solid var(--red-line); color:var(--red); background:#fff; border-radius:10px; padding:8px 14px; font-size:13px; font-weight:600; cursor:pointer; white-space:nowrap;}
   .btn-del-sel:disabled{opacity:.45;cursor:not-allowed;}
   .batch-title{font-size:14px; font-weight:600; color:var(--text); margin-bottom:10px;}
   .batch-row{display:flex; align-items:center; gap:8px; flex-wrap:wrap;}
@@ -102,7 +128,7 @@
   .empty{text-align:center; color:var(--muted); padding:26px 10px; font-size:14px;}
   /* practice view */
   .topbar{display:flex; align-items:center; gap:10px; margin-top:16px;}
-  .back{width:42px;height:42px;border:none;border-radius:12px;background:var(--card);box-shadow:var(--shadow);display:flex;align-items:center;justify-content:center;cursor:pointer;}
+  .back{width:42px;height:42px;border:none;border-radius:12px;background:var(--card);box-shadow:0 6px 22px rgba(var(--mint-rgb),.10);display:flex;align-items:center;justify-content:center;cursor:pointer;}
   .back svg{width:20px;height:20px;color:var(--mint-dark);}
   .prog-text{font-size:13px;color:var(--muted);font-weight:600;}
   .prog-bar{flex:1;height:8px;background:var(--mint-soft);border-radius:6px;overflow:hidden;}
@@ -125,13 +151,13 @@
   .mic{width:52px;height:52px;flex:none;border:none;border-radius:14px;background:var(--mint);color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;}
   .mic svg{width:24px;height:24px;}
   .mic.listening{background:var(--red); animation:pulse 1.1s infinite;}
-  @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(232,96,76,.5);}70%{box-shadow:0 0 0 12px rgba(232,96,76,0);}100%{box-shadow:0 0 0 0 rgba(232,96,76,0);}}
+  @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(var(--red-rgb),.5);}70%{box-shadow:0 0 0 12px rgba(var(--red-rgb),0);}100%{box-shadow:0 0 0 0 rgba(var(--red-rgb),0);}}
   .submit{margin-top:14px;}
   /* feedback */
   .fb{margin-top:18px; border-radius:14px; padding:16px; display:none;}
   .fb.show{display:block;}
-  .fb.ok{background:#E9F8F0;}
-  .fb.no{background:#FDECEA;}
+  .fb.ok{background:var(--green-soft);}
+  .fb.no{background:var(--red-soft);}
   .fb-head{display:flex; align-items:center; gap:8px; font-weight:800; font-size:17px;}
   .fb.ok .fb-head{color:var(--green);}
   .fb.no .fb-head{color:var(--red);}
@@ -140,11 +166,11 @@
   .fb-answer b{color:var(--text);}
   .fb .next{margin-top:14px;}
   /* toast */
-  .toast{position:fixed; left:50%; bottom:calc(90px + env(safe-area-inset-bottom)); transform:translateX(-50%) translateY(20px); background:rgba(43,58,54,.94); color:#fff; padding:11px 18px; border-radius:12px; font-size:14px; opacity:0; pointer-events:none; transition:.28s; z-index:99; max-width:84%; text-align:center;}
+  .toast{position:fixed; left:50%; bottom:calc(90px + env(safe-area-inset-bottom)); transform:translateX(-50%) translateY(20px); background:rgba(var(--ink-rgb),.94); color:#fff; padding:11px 18px; border-radius:12px; font-size:14px; opacity:0; pointer-events:none; transition:.28s; z-index:99; max-width:84%; text-align:center;}
   .toast.show{opacity:1; transform:translateX(-50%) translateY(0);}
   .hidden{display:none !important;}
   /* modal */
-  .modal-mask{position:fixed; inset:0; background:rgba(43,58,54,.42); display:none; align-items:center; justify-content:center; z-index:90; padding:20px;}
+  .modal-mask{position:fixed; inset:0; background:rgba(var(--ink-rgb),.42); display:none; align-items:center; justify-content:center; z-index:90; padding:20px;}
   .modal-mask.show{display:flex;}
   .modal{background:#fff; border-radius:18px; padding:22px; max-width:340px; width:100%; text-align:center;}
   .modal h3{margin:0 0 8px; font-size:17px;}
@@ -246,6 +272,21 @@
       <button class="btn btn-ghost" id="btnManageWrong">错词本详情 →</button>
     </div>
 
+    <div class="card">
+      <h2>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 2a10 10 0 0 0 0 20"/><path d="M12 2a10 10 0 0 1 0 20"/></svg>
+        界面配色
+      </h2>
+      <div class="quick" id="themePicker" style="margin-top:0">
+        <span class="chip" data-t="sky"><i class="theme-dot" style="background:#5A9FE8"></i>晴空蓝</span>
+        <span class="chip" data-t="peach"><i class="theme-dot" style="background:#F0A259"></i>暖阳橘</span>
+        <span class="chip" data-t="sakura"><i class="theme-dot" style="background:#EC8FAC"></i>樱花粉</span>
+        <span class="chip" data-t="lavender"><i class="theme-dot" style="background:#A78BE8"></i>薰衣紫</span>
+        <span class="chip" data-t="leaf"><i class="theme-dot" style="background:#7CC49A"></i>嫩芽绿</span>
+      </div>
+      <div class="muted" style="margin-top:10px">点击切换，立即生效并记住选择；不影响任何学习数据。</div>
+    </div>
+
     <div class="footnote">
       数据保存在本机浏览器（localStorage），关闭不丢失。<br>
       做题时可点「修改译文」修正该词译文，修正后判分以此为准。<br>
@@ -301,6 +342,11 @@
       <span class="prog-text" style="flex:1;text-align:center">错词本</span>
       <span class="prog-text" id="wrongTotal">0 个</span>
     </div>
+    <div class="card">
+      <div class="batch-title">按日期筛选</div>
+      <div class="quick" id="dateFilter" style="margin-top:0"></div>
+      <div class="muted" style="margin-top:10px;line-height:1.6">仅保留最近 7 天的错词记录；复习时连续答对 3 次将自动移出错词本。</div>
+    </div>
     <div class="card batch-card">
       <div class="batch-title">批量删除 · 按错误次数</div>
       <div class="batch-row">
@@ -312,7 +358,7 @@
         <input type="number" id="batchN" class="batch-num" min="1" value="1" inputmode="numeric">
         <span class="batch-label">次的词</span>
       </div>
-      <button class="btn btn-ghost" id="btnBatchDel" style="margin-top:12px;color:var(--red);border-color:#FBE0DB;width:100%">批量删除符合条件项</button>
+      <button class="btn btn-ghost" id="btnBatchDel" style="margin-top:12px;color:var(--red);border-color:var(--red-line);width:100%">批量删除符合条件项</button>
     </div>
     <div class="card">
       <div class="sel-toolbar" id="selToolbar">
@@ -323,7 +369,7 @@
       <div id="wrongList"></div>
     </div>
     <button class="btn btn-primary" id="btnReview2" style="margin-top:14px">复习全部错词</button>
-    <button class="btn btn-ghost" id="btnClearWrong" style="margin-top:10px;color:var(--red);border-color:#FBE0DB">清空错词本</button>
+    <button class="btn btn-ghost" id="btnClearWrong" style="margin-top:10px;color:var(--red);border-color:var(--red-line)">清空错词本</button>
   </section>
 </div>
 
@@ -375,6 +421,101 @@ let SETTINGS = load('settings', {start:1, end:200, mode:'order', types:['en2zh',
 let WRONG   = load('wrong', {});        // {seq:{count,last,type}}
 let PROGRESS= load('progress', {answered:0, correct:0});
 let EDITS   = load('edits', {});        // {seq:{en,zh}} 用户修正的译文
+const THEMES = {
+  sky:{meta:'#5A9FE8', bg:'#F5F9FF'},
+  peach:{meta:'#F0A259', bg:'#FFFAF3'},
+  sakura:{meta:'#EC8FAC', bg:'#FFF7FA'},
+  lavender:{meta:'#A78BE8', bg:'#FAF7FF'},
+  leaf:{meta:'#7CC49A', bg:'#F6FDF9'}
+};
+let THEME   = load('theme', 'sky');
+function applyTheme(t){
+  if(!THEMES[t]) t = 'sky';
+  THEME = t;
+  document.body.setAttribute('data-theme', t);
+  document.querySelectorAll('#themePicker .chip').forEach(c=>c.classList.toggle('active', c.dataset.t===t));
+  const meta = document.querySelector('meta[name="theme-color"]');
+  if(meta) meta.setAttribute('content', THEMES[t].meta);
+  const ml = document.querySelector('link[rel="manifest"]');
+  if(ml){
+    const orig = ml.getAttribute('data-orig') || ml.getAttribute('href');
+    ml.setAttribute('data-orig', orig);
+    const setColor = (href, field, hex)=>href.replace(
+      new RegExp('('+field+'%22%3A%20?%22%23)[0-9A-Fa-f]{6}(%22)'),
+      '$1'+hex.replace('#','').toUpperCase()+'$2');
+    let next = setColor(orig, 'background_color', THEMES[t].bg);
+    next = setColor(next, 'theme_color', THEMES[t].meta);
+    ml.setAttribute('href', next);
+  }
+  save('theme', t);
+}
+const DAY = 86400000;
+const KEEP_DAYS = 7;
+const MASTER_STREAK = 3;
+let wrongFilter = 'all';                // 'all' 或具体日期 key（YYYY-MM-DD）
+let isReviewSession = false;            // 是否为「复习错词」轮次
+
+/* 旧数据补齐字段，并清理超过 7 天未活动的错词 */
+function normalizeWrong(){
+  if(!WRONG || typeof WRONG!=='object' || Array.isArray(WRONG)) WRONG = {};
+  Object.keys(WRONG).forEach(k=>{
+    const r = WRONG[k];
+    if(!r || typeof r!=='object'){ delete WRONG[k]; return; }
+    if(!Number(r.count)) r.count = 0;
+    if(!Number(r.last)) r.last = 0;
+    if(!Number(r.reviewed)) r.reviewed = 0;
+    if(!Number(r.streak)) r.streak = 0;
+  });
+}
+function pruneOldWrong(){
+  const cutoff = Date.now() - KEEP_DAYS*DAY;
+  let changed = false;
+  Object.keys(WRONG).forEach(k=>{
+    const r = WRONG[k];
+    if(Math.max(Number(r.last)||0, Number(r.reviewed)||0) < cutoff){ delete WRONG[k]; changed = true; }
+  });
+  if(changed) save('wrong', WRONG);
+  return changed;
+}
+function dayKey(ts){
+  const d = new Date(ts);
+  return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+}
+function fmtWhen(ts){
+  ts = Number(ts)||0;
+  if(!ts) return '';
+  const now = Date.now();
+  const d = new Date(ts);
+  const hm = String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0');
+  const k = dayKey(ts);
+  if(k===dayKey(now)) return '今天 '+hm;
+  if(k===dayKey(now-DAY)) return '昨天 '+hm;
+  return (d.getMonth()+1)+'-'+String(d.getDate()).padStart(2,'0')+' '+hm;
+}
+/* 生成「全部 + 最近 7 个具体日期」筛选条：今天 / 昨天 / M/D ... */
+function buildDateFilter(){
+  const df = document.getElementById('dateFilter');
+  if(!df) return;
+  const now = Date.now();
+  const html = ['<span class="chip active" data-d="all">全部</span>'];
+  for(let i=0;i<KEEP_DAYS;i++){
+    const t = now - i*DAY;
+    const d = new Date(t);
+    const label = i===0 ? '今天' : i===1 ? '昨天' : (d.getMonth()+1)+'/'+d.getDate();
+    html.push('<span class="chip" data-d="'+dayKey(t)+'">'+label+'</span>');
+  }
+  df.innerHTML = html.join('');
+  wrongFilter = 'all';
+}
+function inWrongFilter(ts){
+  ts = Number(ts)||0;
+  if(wrongFilter==='all') return true;
+  if(!ts) return false;
+  return dayKey(ts)===wrongFilter;
+}
+function filteredWrongKeys(){
+  return Object.keys(WRONG).map(Number).filter(s=>inWrongFilter(WRONG[s].last));
+}
 
 /* 词库原文 + 用户修正覆盖 */
 function getWord(seq){
@@ -488,13 +629,14 @@ function buildQueue(sourceWords, types){
 /* ===================== 练习状态 ===================== */
 let queue=[], qi=0, current=null, reviewedCloze=null;
 
-function startPractice(fromWrong){
+function startPractice(fromWrong, seqOverride){
+  isReviewSession = !!fromWrong;
   const types = enabledTypes();
   if(types.length===0){ toast('请至少选择一种题型'); return; }
   let source;
   if(fromWrong){
-    const seqs = Object.keys(WRONG).map(Number);
-    if(seqs.length===0){ toast('暂无错词可复习'); return; }
+    const seqs = seqOverride || Object.keys(WRONG).map(Number);
+    if(seqs.length===0){ toast('当前筛选下暂无错词可复习'); return; }
     source = seqs.map(s=>getWord(s)).filter(Boolean);
   } else {
     const r = readRangeInputs();
@@ -560,15 +702,28 @@ function submitAnswer(){
   if(!current) return;
   const input = document.getElementById('answerInput');
   const res = judge(current.type, current.word, current.blankWord, input.value);
+  const seq = current.word.seq;
+  const now = Date.now();
+  let graduated = false;
   PROGRESS.answered++;
-  if(res.ok) PROGRESS.correct++;
-  else {
-    const seq = current.word.seq;
-    WRONG[seq] = WRONG[seq] || {count:0,last:0,type:current.type};
-    WRONG[seq].count++; WRONG[seq].last=Date.now(); WRONG[seq].type=current.type;
+  if(res.ok){
+    PROGRESS.correct++;
+    // 仅在复习错词的轮次里累计「连续记忆成功」
+    if(isReviewSession && WRONG[seq]){
+      const r = WRONG[seq];
+      r.streak = (Number(r.streak)||0) + 1;
+      r.reviewed = now;
+      if(r.streak >= MASTER_STREAK){ delete WRONG[seq]; graduated = true; }
+    }
+  } else {
+    WRONG[seq] = WRONG[seq] || {count:0,last:0,type:current.type,streak:0,reviewed:0};
+    const r = WRONG[seq];
+    r.count++; r.last = now; r.type = current.type;
+    r.streak = 0; r.reviewed = now;   // 答错则连对清零
   }
   save('progress', PROGRESS);
   save('wrong', WRONG);
+  if(graduated) toast('连续答对 '+MASTER_STREAK+' 次，已移出错词本 🎉');
   showFeedback(res);
 }
 
@@ -692,21 +847,27 @@ function bindFbEdit(){
 /* ===================== 错词本 ===================== */
 function renderWrongList(){
   const box = document.getElementById('wrongList');
-  const keys = Object.keys(WRONG).map(Number).sort((a,b)=>WRONG[b].count-WRONG[a].count);
-  document.getElementById('stWrong').textContent = keys.length;
-  document.getElementById('reviewCount').textContent = keys.length;
+  const allKeys = Object.keys(WRONG).map(Number);
+  const keys = allKeys.filter(s=>inWrongFilter(WRONG[s].last)).sort((a,b)=>WRONG[b].last-WRONG[a].last);
+  document.getElementById('stWrong').textContent = allKeys.length;
+  document.getElementById('reviewCount').textContent = allKeys.length;
   const wt=document.getElementById('wrongTotal'); if(wt) wt.textContent = keys.length+' 个';
+  const rb=document.getElementById('btnReview2'); if(rb) rb.textContent = '复习当前筛选（'+keys.length+'）';
   if(keys.length===0){
-    box.innerHTML = '<div class="empty">还没有错词，继续保持！</div>';
+    box.innerHTML = '<div class="empty">'+(allKeys.length ? '当前筛选下暂无错词' : '还没有错词，继续保持！')+'</div>';
     updateSelCount();
     return;
   }
   box.innerHTML = keys.map(seq=>{
     const w = getWord(seq) || {en:'(词库无此词)', zh:''};
+    const r = WRONG[seq];
+    const streak = Math.max(0, Number(r.streak)||0);
     return '<div class="wrong-item">'
       +'<input type="checkbox" class="wrong-chk" data-seq="'+seq+'" title="选中以便批量删除">'
-      +'<div class="wrong-main"><div class="wrong-en">'+esc(w.en)+'</div><div class="wrong-zh">'+esc(w.zh)+'</div></div>'
-      +'<span class="wrong-tag">错 '+WRONG[seq].count+' 次</span>'
+      +'<div class="wrong-main"><div class="wrong-en">'+esc(w.en)+'</div><div class="wrong-zh">'+esc(w.zh)+'</div>'
+      +'<div class="wrong-date">最近错于 '+fmtWhen(r.last)+'</div></div>'
+      +'<span class="wrong-tag">错 '+r.count+' 次</span>'
+      +(streak>0 ? '<span class="wrong-tag streak">连对 '+streak+'/'+MASTER_STREAK+'</span>' : '')
       +'<button class="wrong-del" data-seq="'+seq+'" title="移除">'
       +'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg></button></div>';
   }).join('');
@@ -770,7 +931,7 @@ function speakText(text, lang){
 
 /* ===================== 导出 / 导入 / 清空 ===================== */
 function exportData(){
-  const data = {settings:SETTINGS, wrong:WRONG, progress:PROGRESS, edits:EDITS, exportedAt:new Date().toISOString()};
+  const data = {settings:SETTINGS, wrong:WRONG, progress:PROGRESS, edits:EDITS, theme:THEME, exportedAt:new Date().toISOString()};
   const blob = new Blob([JSON.stringify(data,null,2)], {type:'application/json'});
   const a = document.createElement('a');
   a.href = URL.createObjectURL(blob);
@@ -785,9 +946,10 @@ function importData(file){
     try{
       const d = JSON.parse(r.result);
       if(d.settings){ SETTINGS=d.settings; normalizeSettings(); save('settings',SETTINGS); syncSettingsUI(); }
-      if(d.wrong){ WRONG=d.wrong; save('wrong',WRONG); }
+      if(d.wrong){ WRONG=d.wrong; normalizeWrong(); pruneOldWrong(); save('wrong',WRONG); }
       if(d.progress){ PROGRESS=d.progress; save('progress',PROGRESS); }
       if(d.edits){ EDITS=d.edits; save('edits',EDITS); }
+      if(d.theme){ applyTheme(d.theme); }
       if(current){ current.word = getWord(current.word.seq) || current.word; renderQuestion(); }
       refreshStats(); renderWrongList();
       toast('导入成功，数据已恢复');
@@ -848,7 +1010,7 @@ function showView(name){
   ['setup','practice','wrong'].forEach(v=>{
     document.getElementById('view-'+v).classList.toggle('hidden', v!==name);
   });
-  if(name==='setup' || name==='wrong'){ refreshStats(); renderWrongList(); }
+  if(name==='setup' || name==='wrong'){ pruneOldWrong(); refreshStats(); renderWrongList(); }
 }
 
 /* ===================== 设置 UI 同步 ===================== */
@@ -919,7 +1081,7 @@ function bind(){
   document.getElementById('btnClear').onclick=clearAll;
   document.getElementById('btnManageWrong').onclick=()=>showView('wrong');
   document.getElementById('btnWrongBack').onclick=()=>showView('setup');
-  document.getElementById('btnReview2').onclick=()=>startPractice(true);
+  document.getElementById('btnReview2').onclick=()=>startPractice(true, filteredWrongKeys());
   document.getElementById('btnClearWrong').onclick=clearWrong;
   document.getElementById('btnBatchDel').onclick=batchDeleteWrong;
   document.getElementById('chkAll').onchange=e=>{
@@ -927,6 +1089,15 @@ function bind(){
     updateSelCount();
   };
   document.getElementById('btnDelSelected').onclick=deleteSelectedWrong;
+  // 日期筛选（日期 chip 动态生成，用事件委托绑定）
+  const df = document.getElementById('dateFilter');
+  df.onclick = e=>{
+    const c = e.target.closest ? e.target.closest('.chip') : null;
+    if(!c || !df.contains(c)) return;
+    wrongFilter = c.dataset.d;
+    df.querySelectorAll('.chip').forEach(x=>x.classList.toggle('active',x===c));
+    renderWrongList();
+  };
   // 修改译文
   document.getElementById('btnEditWord').onclick=()=>{ if(current) openEditModal(current.word.seq, current.type); };
   document.getElementById('editCancel').onclick=closeEditModal;
@@ -935,14 +1106,22 @@ function bind(){
   document.getElementById('editMask').addEventListener('click',e=>{ if(e.target.id==='editMask') closeEditModal(); });
   document.getElementById('editEn').addEventListener('keydown',e=>{ if(e.key==='Enter') saveEdit(); });
   document.getElementById('editZh').addEventListener('keydown',e=>{ if(e.key==='Enter') saveEdit(); });
+  // 界面配色
+  document.querySelectorAll('#themePicker .chip').forEach(c=>{
+    c.onclick=()=>applyTheme(c.dataset.t);
+  });
 }
 
 /* ===================== 启动 ===================== */
 initSpeech();
 if(!EDITS || typeof EDITS!=='object' || Array.isArray(EDITS)) EDITS = {};
+normalizeWrong();
+pruneOldWrong();
 normalizeSettings();
 save('settings', SETTINGS);
 bind();
+applyTheme(THEME);
+buildDateFilter();
 syncSettingsUI();
 refreshStats();
 renderWrongList();
